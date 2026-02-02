@@ -1,11 +1,11 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { createClient as createSupabaseClient } from "@/lib/supabase/server"
 import type { Client, RelationshipStage } from "@/types"
 
 export async function getClients() {
-  const supabase = await createClient()
+  const supabase = await createSupabaseClient()
   
   const { data, error } = await supabase
     .from("clients")
@@ -17,7 +17,7 @@ export async function getClients() {
 }
 
 export async function getClient(id: string) {
-  const supabase = await createClient()
+  const supabase = await createSupabaseClient()
   
   const { data, error } = await supabase
     .from("clients")
@@ -30,7 +30,7 @@ export async function getClient(id: string) {
 }
 
 export async function getClientWithEvents(id: string) {
-  const supabase = await createClient()
+  const supabase = await createSupabaseClient()
   
   const { data: client, error: clientError } = await supabase
     .from("clients")
@@ -58,7 +58,7 @@ export async function createClient(data: {
   notes?: string
   relationship_stage?: RelationshipStage
 }) {
-  const supabase = await createClient()
+  const supabase = await createSupabaseClient()
   
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error("Não autenticado")
@@ -94,7 +94,7 @@ export async function updateClient(
     relationship_stage: RelationshipStage
   }>
 ) {
-  const supabase = await createClient()
+  const supabase = await createSupabaseClient()
   
   const { data: updatedClient, error } = await supabase
     .from("clients")
@@ -113,7 +113,7 @@ export async function updateClient(
 }
 
 export async function deleteClient(id: string) {
-  const supabase = await createClient()
+  const supabase = await createSupabaseClient()
   
   const { error } = await supabase
     .from("clients")
@@ -127,7 +127,7 @@ export async function deleteClient(id: string) {
 }
 
 export async function searchClients(query: string) {
-  const supabase = await createClient()
+  const supabase = await createSupabaseClient()
   
   const { data, error } = await supabase
     .from("clients")
