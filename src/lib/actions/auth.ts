@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
+import type { User } from "@/types"
 
 export async function signInWithGoogle() {
   const supabase = await createClient()
@@ -39,7 +40,7 @@ export async function getUser() {
   return user
 }
 
-export async function getUserProfile() {
+export async function getUserProfile(): Promise<User | null> {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   
@@ -51,7 +52,7 @@ export async function getUserProfile() {
     .eq("id", user.id)
     .single()
 
-  return profile
+  return profile as User | null
 }
 
 export async function updateUserProfile(data: {
